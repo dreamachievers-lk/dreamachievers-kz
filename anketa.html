@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета ученика | Dream Achievers</title>
+<meta name="claude:search" content="Анкета ученика Dream Achievers для сопровождения на грант Türkiye Bursları, на казахском, русском и английском. Ученик по разделам рассказывает о себе, учёбе, достижениях и целях, отмечает документы и отправляет ответы на почту. Мобильная форма с полосой прогресса и автосохранением, в фиолетовом и лаймовом цветах.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pur:#4F3BB3;--lime:#D4F24A;--bg:#F7F5EF;--ink:#1E1B2E;--lav:#E9E4FF;--soft:#5A5670;--line:#E2DDEA;--err:#C62F3B;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:900 16px/1 Montserrat,sans-serif;color:var(--pur);text-decoration:none}
+.logo span{color:var(--ink)}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.lang button{border:0;background:transparent;color:var(--soft);font-weight:700;font-size:13px;min-height:36px;min-width:44px;padding:0 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--pur);color:#fff}
+.prog{display:flex;gap:4px}
+.prog button{flex:1;height:8px;border:0;padding:0;border-radius:99px;background:var(--lav);cursor:pointer;position:relative}
+.prog button::after{content:"";position:absolute;inset:-12px 0}
+.prog button.ok{background:var(--pur)}
+.prog button.now{outline:2px solid var(--lime);outline-offset:1px}
+.prog button[hidden]{display:none}
+.pl{font-size:13px;color:var(--soft);font-weight:600}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <a class="logo" href="index.html">Dream <span>Achievers</span></a>
+      <div class="lang" role="group" aria-label="Язык / Тіл / Language"><button type="button" data-l="kk">ҚАЗ</button><button type="button" data-l="ru">РУС</button><button type="button" data-l="en">ENG</button></div>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="pl" id="pl"></div>
+  </div>
+</header>
+
+<style>
+.intro{padding:32px 0 8px}
+.intro h1{font-size:clamp(28px,6vw,40px)}
+.intro p{margin:14px 0 0;color:var(--soft);font-size:16.5px}
+.save{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--lav);color:var(--pur);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--pur)}
+</style>
+<section class="intro">
+  <div class="wrap">
+    <h1 data-t="title">Анкета ученика Dream Achievers</h1>
+    <p data-t="sub">По вашим ответам мы напишем мотивационное письмо и подберём программы. Отвечайте подробно и честно, лучше с конкретными примерами из жизни. Займёт около 30–40 минут.</p>
+    <span class="save"><i></i><span data-t="autosave">Ответы сохраняются автоматически на этом устройстве</span></span>
+  </div>
+</section>
+
+<style>
+form{padding:16px 0 64px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px 30px;margin-top:18px}
+@media(min-width:640px){.sec{padding:36px 40px 40px}}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font:800 17px Montserrat,sans-serif}
+.sec.ok .num{background:var(--lime);color:var(--ink)}
+.sh h2{font-size:21px}
+.note{margin:16px 0 0;background:var(--lav);border-radius:14px;padding:12px 14px;font-size:15px}
+.f{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.f[hidden]{display:none}
+.f>label,.f legend{font-weight:700;font-size:15.5px;line-height:1.4;padding:0}
+fieldset.f{border:0;margin:24px 0 0;padding:0;min-width:0}
+fieldset.f legend{margin-bottom:8px}
+fieldset.f .hint{margin:-4px 0 8px}
+.req{color:var(--pur)}
+.hint{font-size:14px;color:var(--soft);margin-top:-3px}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--pur);outline:none;background:#fff}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts.l3{grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.opts.l3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600;font-size:15px;text-align:center}
+.opts.l3 .opt span{justify-content:flex-start;text-align:left}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #B9B2CC;background:#fff}
+.opt input:checked+span{background:var(--lav);border-color:var(--pur);color:var(--pur)}
+.opt input:checked+span::before{border:5px solid var(--pur)}
+.opt input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+.checks{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:640px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ck{display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-size:15px;line-height:1.4}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #B9B2CC;border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--pur) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--pur)}
+.ck:has(input:checked){border-color:var(--pur);background:var(--lav)}
+.ck input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.f>.ck{font-weight:600;padding:16px 18px;align-items:flex-start}.f>.ck input{margin-top:1px}
+.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=tel],.f.bad input[type=date],.f.bad textarea,.f.bad .opt span,.f.bad .ck{border-color:var(--err)}
+.em{display:none;color:var(--err);font-size:14px;font-weight:700}
+.f.bad .em{display:block}
+.sec[hidden]{display:none}
+</style>
+<form id="form" novalidate>
+  <div class="wrap" id="secs"></div>
+  <input type="text" name="website" id="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+<style>
+.send{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.sum{display:none;background:#FDECEE;color:var(--err);border-radius:14px;padding:14px 16px;font-weight:600;font-size:15px}
+.sum.on{display:block}
+.btn{min-height:56px;border:0;border-radius:999px;background:var(--pur);color:#fff;font:800 17px Manrope,sans-serif;cursor:pointer;padding:0 24px}
+.btn:hover{background:#43319E}
+.btn:disabled{opacity:.6;cursor:wait}
+.small{font-size:13.5px;color:var(--soft);text-align:center}
+</style>
+  <div class="wrap send">
+    <div class="sum" id="sum" role="alert"></div>
+    <button class="btn" type="submit" id="go" data-t="send">Отправить анкету</button>
+    <p class="small" data-t="docsNote">Документы присылайте в WhatsApp-группу, через анкету загружать их не нужно.</p>
+  </div>
+</form>
+
+<style>
+.done{display:none;min-height:70vh;align-items:center;padding:40px 0}
+.done.on{display:flex}
+.done .box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.done h2{font-size:clamp(26px,6vw,36px)}
+.done p{margin:0;color:var(--soft);font-size:17px;max-width:460px}
+</style>
+<section class="done" id="done">
+  <div class="wrap"><div class="box">
+    <div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1E1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h2 data-t="thx1">Спасибо! Анкета отправлена.</h2>
+    <p data-t="thx2">Мы прочитаем её и напишем вам в WhatsApp-группу.</p>
+  </div></div>
+</section>
+
+<script>
+{
+/* ВСТАВЬТЕ СЮДА ССЫЛКУ ВЕБ-ПРИЛОЖЕНИЯ GOOGLE APPS SCRIPT (заканчивается на /exec) */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVrnPCEHifGEg4ljCNoaSjUwowldJipUWCRBE8dSzNBpmxm_ZbKKhF31PAagMGiPsi6w/exec';
+
+const STORE='da-anketa-tb-v1';
+const UI={
+title:['Анкета ученика Dream Achievers','Dream Achievers оқушысының сауалнамасы','Dream Achievers student questionnaire'],
+sub:['По вашим ответам мы напишем мотивационное письмо и подберём программы. Отвечайте подробно и честно, лучше с конкретными примерами из жизни. Займёт около 30–40 минут.','Жауаптарыңыз бойынша мотивациялық хат жазып, бағдарламаларды таңдаймыз. Толық әрі шынайы жауап беріңіз, өміріңізден нақты мысалдар келтірсеңіз тіпті жақсы. Шамамен 30–40 минут алады.','We will use your answers to write your motivation letter and choose programmes. Please answer in detail and honestly, ideally with real examples from your life. It takes about 30–40 minutes.'],
+autosave:['Ответы сохраняются автоматически на этом устройстве','Жауаптар осы құрылғыда автоматты түрде сақталады','Your answers are saved automatically on this device'],
+send:['Отправить анкету','Сауалнаманы жіберу','Send the questionnaire'],
+sending:['Отправляем…','Жіберіп жатырмыз…','Sending…'],
+docsNote:['Документы присылайте в WhatsApp-группу, через анкету загружать их не нужно.','Құжаттарды WhatsApp-топқа жіберіңіз, сауалнама арқылы жүктеудің қажеті жоқ.','Please send your documents to the WhatsApp group, there is no need to upload them here.'],
+thx1:['Спасибо! Анкета отправлена.','Рахмет! Сауалнама жіберілді.','Thank you! Your questionnaire has been sent.'],
+thx2:['Мы прочитаем её и напишем вам в WhatsApp-группу.','Біз оны оқып шығып, сізге WhatsApp-топқа жазамыз.','We will read it and message you in the WhatsApp group.'],
+reqErr:['Заполните это поле','Осы жолды толтырыңыз','Please fill in this field'],
+emailErr:['Проверьте email, похоже, в нём ошибка','Email-ді тексеріңіз, қате болуы мүмкін','Please check your email, it looks incorrect'],
+sumErr:['Не всё заполнено. Проверьте отмеченные поля:','Барлығы толтырылмаған. Белгіленген жолдарды тексеріңіз:','Some fields are missing. Please check:'],
+netErr:['Не получилось отправить. Проверьте интернет и попробуйте ещё раз. Ваши ответы сохранены.','Жіберу мүмкін болмады. Интернетті тексеріп, қайта көріңіз. Жауаптарыңыз сақталған.','Could not send. Check your internet connection and try again. Your answers are saved.'],
+keyErr:['Форма ещё не подключена к почте. Напишите нам в WhatsApp.','Форма әлі поштаға қосылмаған. Бізге WhatsApp-қа жазыңыз.','The form is not connected to email yet. Please message us on WhatsApp.'],
+step:['Раздел','Бөлім','Section'],of:['из','/','of'],
+yes:['Да','Иә','Yes'],no:['Нет','Жоқ','No'],dk:['Не знаю','Білмеймін','Not sure'],inprog:['В процессе','Дайындалуда','In progress']
+};
+const L={ru:0,kk:1,en:2};
+const yn=(...k)=>k.map(x=>({v:x,t:UI[x]}));
+
+const S=[
+{id:'s1',t:['О вас','Сіз туралы','About you'],f:[
+{id:'lastname',type:'text',req:1,ac:'family-name',l:['Фамилия как в паспорте (латиницей)','Тегіңіз паспорттағыдай (латынша)','Surname as in your passport (Latin letters)'],h:['Например: SERIKOV','Мысалы: SERIKOV','For example: SERIKOV']},
+{id:'firstname',type:'text',req:1,ac:'given-name',l:['Имя как в паспорте (латиницей)','Атыңыз паспорттағыдай (латынша)','First name as in your passport (Latin letters)'],h:['Например: ARMAN','Мысалы: ARMAN','For example: ARMAN']},
+{id:'dob',type:'date',req:1,l:['Дата рождения','Туған күніңіз','Date of birth']},
+{id:'citizen',type:'text',req:1,l:['Гражданство','Азаматтығыңыз','Citizenship']},
+{id:'city',type:'text',req:1,l:['Город и страна проживания','Тұратын қалаңыз бен еліңіз','City and country where you live']},
+{id:'wa',type:'tel',req:1,ac:'tel',l:['Номер WhatsApp','WhatsApp нөміріңіз','WhatsApp number'],h:['С кодом страны, например +7 777 123 45 67','Ел кодымен, мысалы +7 777 123 45 67','With country code, for example +7 777 123 45 67']},
+{id:'email',type:'email',req:1,ac:'email',l:['Email','Email','Email']},
+{id:'level',type:'radio',req:1,l:['Уровень, на который поступаете','Қай деңгейге түсесіз','Level you are applying for'],o:[{v:'bach',t:['Бакалавриат','Бакалавриат',"Bachelor's"]},{v:'mast',t:['Магистратура','Магистратура',"Master's"]},{v:'phd',t:['Докторантура','Докторантура','PhD']}]},
+{id:'parents',type:'area',l:['ФИО родителей, их работа и телефоны','Ата-анаңыздың аты-жөні, жұмысы және телефондары',"Parents' full names, jobs and phone numbers"],h:['Например: мама, Айгуль Серикова, учитель, +7 701 …','Мысалы: анам, Айгүл Серікова, мұғалім, +7 701 …','For example: mother, Aigul Serikova, teacher, +7 701 …']}
+]},
+{id:'s2',t:['Учёба','Оқу','Education'],f:[
+{id:'school',type:'text',req:1,l:['Школа или вуз, где учитесь или учились','Оқып жатқан немесе оқыған мектебіңіз не университетіңіз','School or university where you study or studied']},
+{id:'gradyear',type:'text',req:1,im:'numeric',l:['Год окончания (или когда закончите)','Бітірген жылыңыз (немесе қашан бітіресіз)','Graduation year (or expected)']},
+{id:'gpa',type:'text',req:1,l:['Средний балл','Орташа балыңыз','Average grade'],h:['Школьникам средняя оценка в аттестате, студентам GPA','Мектеп оқушыларына аттестаттағы орташа баға, студенттерге GPA','For school students, the average grade in your certificate; for university students, your GPA']},
+{id:'ent',type:'text',l:['Результат ЕНТ или ОРТ, если сдавали','ҰБТ немесе ЖРТ нәтижесі, егер тапсырсаңыз','UNT or ORT score, if you took it']},
+{id:'certs',type:'area',l:['Языковые и другие сертификаты с баллами, если есть','Тіл және басқа сертификаттар баллдарымен, егер болса','Language and other certificates with scores, if any'],h:['IELTS, TOEFL, SAT, TÖMER и другие','IELTS, TOEFL, SAT, TÖMER және басқалары','IELTS, TOEFL, SAT, TÖMER and others']},
+{id:'langs',type:'area',req:1,l:['Какими языками владеете и на каком уровне','Қандай тілдерді қай деңгейде білесіз','Which languages you speak and at what level'],h:['Например: казахский родной, русский свободно, английский B1','Мысалы: қазақ тілі ана тілім, орыс тілі еркін, ағылшын тілі B1','For example: Kazakh native, Russian fluent, English B1']},
+{id:'subjects',type:'area',l:['Любимые предметы и почему','Сүйікті пәндеріңіз және неге','Favourite subjects and why']}
+]},
+{id:'s3',t:['Направление','Бағыт','Your field'],f:[
+{id:'majors',type:'area',req:1,l:['Какие специальности вас интересуют (до трёх)','Қандай мамандықтар қызықтырады (үшке дейін)','Which majors interest you (up to three)']},
+{id:'whymajor',type:'area',req:1,l:['Почему именно эти специальности? Был ли случай или человек, который повлиял на выбор?','Неге дәл осы мамандықтар? Таңдауыңызға әсер еткен оқиға немесе адам болды ма?','Why these majors? Was there a moment or a person that influenced your choice?']},
+{id:'cities',type:'area',l:['Есть ли города или вузы в Турции, которые вам нравятся?','Түркияда ұнайтын қалалар немесе университеттер бар ма?','Are there any cities or universities in Turkey you like?']},
+{id:'othercity',type:'radio',l:['Готовы ли учиться не в Стамбуле и Анкаре, а в других городах?','Стамбұл мен Анкарадан басқа қалаларда оқуға дайынсыз ба?','Are you ready to study in cities other than Istanbul and Ankara?'],o:yn('yes','no','dk')}
+]},
+{id:'s4',t:['Для мотивационного письма','Мотивациялық хат үшін','For your motivation letter'],note:['Здесь важны подробности. Пишите так, как рассказали бы другу, а мы превратим это в сильное письмо.','Мұнда толық жауап маңызды. Досыңызға айтып тұрғандай жазыңыз, ал біз оны мықты хатқа айналдырамыз.','Details matter here. Write as if you were telling a friend, and we will turn it into a strong letter.'],f:[
+{id:'aboutme',type:'area',req:1,l:['Расскажите немного о себе: семья, город, чем вы живёте','Өзіңіз туралы айтып беріңіз: отбасыңыз, қалаңыз, немен айналысасыз','Tell us a little about yourself: your family, your city, what you do day to day']},
+{id:'achieve',type:'area',req:1,l:['Ваши достижения: олимпиады, конкурсы, проекты, спорт, творчество','Жетістіктеріңіз: олимпиадалар, байқаулар, жобалар, спорт, шығармашылық','Your achievements: olympiads, competitions, projects, sport, creative work'],h:['Укажите, что это было, когда и какой результат','Не болғанын, қашан болғанын және нәтижесін жазыңыз','Say what it was, when, and what the result was']},
+{id:'activities',type:'area',l:['Кружки, волонтёрство, работа или стажировки','Үйірмелер, волонтерлік, жұмыс немесе тағылымдама','Clubs, volunteering, jobs or internships']},
+{id:'hardship',type:'area',l:['Трудность, которую вы преодолели, и чему она вас научила','Сіз жеңген қиындық және ол сізге не үйретті','A difficulty you overcame and what it taught you']},
+{id:'whyturkey',type:'area',req:1,l:['Почему вы хотите учиться именно в Турции? Что вы знаете о стране?','Неге дәл Түркияда оқығыңыз келеді? Ел туралы не білесіз?','Why do you want to study in Turkey? What do you know about the country?']},
+{id:'turkeylink',type:'area',l:['Были ли вы в Турции или связаны с ней как-то ещё?','Түркияда болдыңыз ба немесе онымен басқа да байланысыңыз бар ма?','Have you been to Turkey or are you connected to it in any other way?']},
+{id:'future',type:'area',req:1,l:['Кем вы видите себя через 5–10 лет?','5–10 жылдан кейін өзіңізді кім ретінде көресіз?','Where do you see yourself in 5–10 years?']},
+{id:'country',type:'area',req:1,l:['Что вы хотите сделать для своей страны после учёбы?','Оқуды бітірген соң еліңіз үшін не істегіңіз келеді?','What do you want to do for your country after your studies?']},
+{id:'extra',type:'area',l:['Что ещё нам важно о вас знать?','Сіз туралы тағы нені білгеніміз маңызды?','What else should we know about you?']}
+]},
+{id:'s5',t:['Рекомендации','Ұсыным хаттар','Recommendations'],note:['Укажите учителей, которые хорошо вас знают. Мы поможем подготовить письма от их имени.','Сізді жақсы білетін мұғалімдерді жазыңыз. Олардың атынан хат дайындауға көмектесеміз.','List teachers who know you well. We will help prepare the letters on their behalf.'],f:[
+{id:'rec1',type:'area',req:1,l:['Учитель или преподаватель №1','№1 мұғалім немесе оқытушы','Teacher or lecturer #1'],h:['Имя, предмет, телефон или email','Аты-жөні, пәні, телефоны немесе email','Name, subject, phone or email']},
+{id:'rec2',type:'area',req:1,l:['Учитель или преподаватель №2','№2 мұғалім немесе оқытушы','Teacher or lecturer #2'],h:['Имя, предмет, телефон или email','Аты-жөні, пәні, телефоны немесе email','Name, subject, phone or email']}
+]},
+{id:'s6',grad:1,t:['Для магистратуры и докторантуры','Магистратура мен докторантура үшін',"For master's and PhD applicants"],note:['По этим ответам мы напишем диссертационный анализ. Если чего-то не знаете, напишите как думаете, обсудим на созвоне.','Осы жауаптар бойынша диссертациялық талдау жазамыз. Бір нәрсені білмесеңіз, өзіңіз қалай ойлайтыныңызды жазыңыз, қоңырауда талқылаймыз.',"We will use these answers to write your research proposal. If you are not sure about something, write what you think and we will discuss it on a call."],f:[
+{id:'thesis',type:'area',req:1,l:['Тема вашей дипломной работы в бакалавриате и о чём она','Бакалавриаттағы дипломдық жұмысыңыздың тақырыбы және ол не туралы',"Your bachelor's thesis topic and what it was about"]},
+{id:'rtopic',type:'area',req:1,l:['Какую тему или проблему вы хотите исследовать в магистратуре?','Магистратурада қандай тақырыпты немесе мәселені зерттегіңіз келеді?','What topic or problem do you want to research?']},
+{id:'rwhy',type:'area',req:1,l:['Почему эта проблема важна, кого она касается?','Бұл мәселе неге маңызды, ол кімге қатысты?','Why does this problem matter and who does it affect?']},
+{id:'rmethod',type:'area',req:1,l:['Как вы думаете её исследовать?','Оны қалай зерттегіңіз келеді?','How do you plan to research it?'],h:['Опросы, статистика, эксперименты, анализ документов','Сауалнамалар, статистика, тәжірибелер, құжаттарды талдау','Surveys, statistics, experiments, document analysis']},
+{id:'rresult',type:'area',l:['Какой результат вы ожидаете получить?','Қандай нәтиже күтесіз?','What result do you expect?']},
+{id:'rbenefit',type:'area',l:['Чем ваше исследование будет полезно науке или вашей стране?','Зерттеуіңіз ғылымға немесе еліңізге қандай пайда әкеледі?','How will your research benefit science or your country?']},
+{id:'rread',type:'area',l:['Какие статьи, книги или авторов по теме вы уже читали?','Тақырып бойынша қандай мақалаларды, кітаптарды немесе авторларды оқыдыңыз?','Which articles, books or authors on the topic have you already read?']},
+{id:'rexp',type:'area',l:['Опыт научной работы: публикации, конференции, проекты','Ғылыми жұмыс тәжірибесі: жарияланымдар, конференциялар, жобалар','Research experience: publications, conferences, projects']},
+{id:'phdplan',type:'radio',phd:1,l:['Для докторантуры: есть ли у вас план исследования и пример своей научной работы?','Докторантура үшін: зерттеу жоспарыңыз және өз ғылыми жұмысыңыздың үлгісі бар ма?','For PhD: do you have a research plan and a sample of your academic work?'],o:yn('yes','no','inprog')}
+]},
+{id:'s7',t:['Документы','Құжаттар','Documents'],f:[
+{id:'docs',type:'check',l:['Отметьте, что у вас уже есть','Қолыңызда бар құжаттарды белгілеңіз','Tick what you already have'],o:[
+{v:'passport',t:['Паспорт','Паспорт','Passport']},
+{v:'photo',t:['Фото на белом фоне, не старше года','Ақ фондағы фото, бір жылдан аспаған','Photo on a white background, taken within the last year']},
+{v:'diploma',t:['Аттестат или диплом (или справка с места учёбы)','Аттестат немесе диплом (немесе оқу орнынан анықтама)','School certificate or diploma (or a letter from your school)']},
+{v:'grades',t:['Оценки: табели за 9–11 класс или транскрипт','Бағалар: 9–11 сыныптың табельдері немесе транскрипт','Grades: report cards for grades 9–11 or a transcript']},
+{v:'ent',t:['Результат ЕНТ или ОРТ','ҰБТ немесе ЖРТ нәтижесі','UNT or ORT result']},
+{v:'lang',t:['Языковой сертификат','Тіл сертификаты','Language certificate']},
+{v:'awards',t:['Грамоты и сертификаты','Мадақтамалар мен сертификаттар','Awards and certificates']},
+{v:'bach',t:['Для магистратуры: диплом бакалавра и транскрипт',"Магистратура үшін: бакалавр дипломы және транскрипт","For master's: bachelor's diploma and transcript"]}]}
+]},
+{id:'s8',t:['Согласие','Келісім','Consent'],f:[
+{id:'consent',type:'consent',req:1,l:['Согласен(на) на обработку моих данных для подготовки заявки на Türkiye Bursları','Türkiye Bursları өтінімін дайындау үшін деректерімді өңдеуге келісемін','I agree to the processing of my data to prepare my Türkiye Bursları application']}
+]}
+];
+
+let lang='ru';
+try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('da-lang');lang=(q&&L[q]!==undefined)?q:(s&&L[s]!==undefined)?s:'ru';}catch(e){}
+const tx=a=>a[L[lang]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* build */
+const box=document.getElementById('secs');
+box.innerHTML=S.map((s,i)=>`<section class="sec" id="${s.id}" ${s.grad?'hidden':''}><div class="sh"><span class="num">${i+1}</span><h2 data-s="${s.id}"></h2></div>${s.note?`<p class="note" data-n="${s.id}"></p>`:''}${s.f.map(f=>{
+ const lab=`<span data-lb="${f.id}"></span>${f.req?' <span class="req">*</span>':''}`;
+ const hint=f.h?`<span class="hint" id="h_${f.id}" data-h="${f.id}"></span>`:'';
+ const em=`<span class="em" data-e="${f.id}"></span>`;
+ const da=f.h?` aria-describedby="h_${f.id}"`:'';
+ if(f.type==='radio')return `<fieldset class="f" data-f="${f.id}" ${f.phd?'hidden':''}><legend>${lab}</legend>${hint}<div class="opts${f.id==='level'?' l3':''}">${f.o.map(o=>`<label class="opt"><input type="radio" name="${f.id}" value="${o.v}"><span data-o="${f.id}.${o.v}"></span></label>`).join('')}</div>${em}</fieldset>`;
+ if(f.type==='check')return `<fieldset class="f" data-f="${f.id}"><legend>${lab}</legend><div class="checks">${f.o.map(o=>`<label class="ck"><input type="checkbox" name="${f.id}" value="${o.v}"><span data-o="${f.id}.${o.v}"></span></label>`).join('')}</div></fieldset>`;
+ if(f.type==='consent')return `<div class="f" data-f="${f.id}"><label class="ck"><input type="checkbox" id="${f.id}" name="${f.id}" value="yes"><span>${lab}</span></label>${em}</div>`;
+ const ctl=f.type==='area'?`<textarea id="${f.id}" name="${f.id}"${da}></textarea>`:`<input type="${f.type}" id="${f.id}" name="${f.id}"${f.ac?` autocomplete="${f.ac}"`:''}${f.im?` inputmode="${f.im}"`:''}${da}>`;
+ return `<div class="f" data-f="${f.id}"><label for="${f.id}">${lab}</label>${hint}${ctl}${em}</div>`;
+}).join('')}</section>`).join('');
+document.getElementById('prog').innerHTML=S.map(s=>`<button type="button" data-g="${s.id}" ${s.grad?'hidden':''} tabindex="-1"></button>`).join('');
+
+const F={};S.forEach(s=>s.f.forEach(f=>{F[f.id]={...f,sec:s}}));
+const form=document.getElementById('form');
+const val=id=>{const f=F[id];
+ if(f.type==='radio'){const c=form.querySelector(`input[name="${id}"]:checked`);return c?c.value:'';}
+ if(f.type==='check')return [...form.querySelectorAll(`input[name="${id}"]:checked`)].map(c=>c.value);
+ if(f.type==='consent')return form.elements[id].checked?'yes':'';
+ return form.elements[id].value.trim();};
+const level=()=>val('level');
+const visible=s=>!s.grad||['mast','phd'].includes(level());
+const fieldOn=f=>visible(F[f.id].sec)&&(!f.phd||level()==='phd');
+
+/* language */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.title=tx(UI.title);
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx(UI[e.dataset.t]));
+ document.querySelectorAll('[data-s]').forEach(e=>e.textContent=tx(S.find(s=>s.id===e.dataset.s).t));
+ document.querySelectorAll('[data-n]').forEach(e=>e.textContent=tx(S.find(s=>s.id===e.dataset.n).note));
+ document.querySelectorAll('[data-lb]').forEach(e=>e.textContent=tx(F[e.dataset.lb].l));
+ document.querySelectorAll('[data-h]').forEach(e=>e.textContent=tx(F[e.dataset.h].h));
+ document.querySelectorAll('[data-o]').forEach(e=>{const[id,v]=e.dataset.o.split('.');e.textContent=tx(F[id].o.find(o=>o.v===v).t)});
+ document.querySelectorAll('[data-e]').forEach(e=>e.textContent=tx(F[e.dataset.e].type==='email'&&val(e.dataset.e)?UI.emailErr:UI.reqErr));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ if(document.getElementById('sum').classList.contains('on'))check(true);
+ progress();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('da-lang',lang)}catch(e){}applyLang();}));
+
+/* validation */
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function bad(id){const f=F[id];if(!f.req||!fieldOn(f))return false;const v=val(id);if(!v)return true;if(f.type==='email'&&!emailOk(v))return true;return false;}
+function check(show){
+ const miss=Object.keys(F).filter(bad);
+ if(show){
+  Object.keys(F).forEach(id=>{const el=form.querySelector(`[data-f="${id}"]`);el.classList.toggle('bad',miss.includes(id));const e=el.querySelector('.em');if(e)e.textContent=tx(F[id].type==='email'&&val(id)?UI.emailErr:UI.reqErr);});
+  const sum=document.getElementById('sum');
+  if(miss.length){sum.innerHTML=esc(tx(UI.sumErr))+'<br>'+miss.map(id=>'• '+esc(tx(F[id].l))).join('<br>');sum.classList.add('on');}else sum.classList.remove('on');
+ }
+ return miss;
+}
+
+/* progress */
+function secDone(s){if(!visible(s))return false;const req=s.f.filter(f=>f.req&&fieldOn(f));if(req.length)return req.every(f=>!bad(f.id));return s.f.some(f=>{const v=val(f.id);return Array.isArray(v)?v.length:v;});}
+let cur=S[0].id;
+function progress(){
+ const vis=S.filter(visible);
+ S.forEach(s=>{const on=visible(s);document.getElementById(s.id).hidden=!on;const b=document.querySelector(`[data-g="${s.id}"]`);b.hidden=!on;b.classList.toggle('ok',secDone(s));b.classList.toggle('now',s.id===cur);document.getElementById(s.id).classList.toggle('ok',secDone(s));});
+ vis.forEach((s,i)=>document.querySelector(`#${s.id} .num`).textContent=i+1);
+ F.phdplan&&(form.querySelector('[data-f="phdplan"]').hidden=level()!=='phd');
+ const idx=Math.max(0,vis.findIndex(s=>s.id===cur));
+ document.getElementById('pl').textContent=`${tx(UI.step)} ${idx+1} ${tx(UI.of)} ${vis.length} · ${tx(S.find(s=>s.id===cur).t)}`;
+}
+document.getElementById('prog').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)document.getElementById(b.dataset.g).scrollIntoView({behavior:'smooth'});});
+const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){cur=x.target.id;progress();}})},{rootMargin:'-45% 0px -50% 0px'});
+S.forEach(s=>io.observe(document.getElementById(s.id)));
+
+/* autosave */
+function save(){const d={};Object.keys(F).forEach(id=>d[id]=val(id));try{localStorage.setItem(STORE,JSON.stringify(d))}catch(e){}}
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){}if(!d)return;
+ Object.entries(d).forEach(([id,v])=>{const f=F[id];if(!f)return;
+  if(f.type==='radio'){const r=form.querySelector(`input[name="${id}"][value="${v}"]`);if(r)r.checked=true;}
+  else if(f.type==='check'){(v||[]).forEach(x=>{const c=form.querySelector(`input[name="${id}"][value="${x}"]`);if(c)c.checked=true;});}
+  else if(f.type==='consent'){form.elements[id].checked=v==='yes';}
+  else if(typeof v==='string')form.elements[id].value=v;});}
+let tm;
+form.addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(save,300);const w=e.target.closest('.f');if(w&&w.classList.contains('bad')&&!bad(w.dataset.f))w.classList.remove('bad');progress();});
+form.addEventListener('change',()=>{save();progress();});
+
+/* email body: always in Russian, grouped by sections */
+const ru=a=>a[0];
+function build(){
+ const secs=[];let n=0;
+ S.filter(visible).forEach(s=>{n++;const items=[];
+  s.f.filter(fieldOn).forEach(f=>{let v=val(f.id);
+   if(f.type==='radio')v=v?ru(f.o.find(o=>o.v===v).t):'';
+   if(f.type==='check'){items.push(['Есть',f.o.filter(o=>v.includes(o.v)).map(o=>ru(o.t)).join('; ')||'ничего не отмечено']);items.push(['Пока нет',f.o.filter(o=>!v.includes(o.v)).map(o=>ru(o.t)).join('; ')||'всё есть']);return;}
+   if(f.type==='consent')v=v?'Да':'Нет';
+   if(f.type==='date'&&v){const[y,m,d]=v.split('-');v=`${d}.${m}.${y}`;}
+   items.push([ru(f.l),v||'(не заполнено)']);
+  });
+  secs.push({title:`${n}. ${ru(s.t)}`,items});
+ });
+ secs.push({title:'Служебное',items:[['Язык анкеты',{ru:'русский',kk:'казахский',en:'английский'}[lang]]]});
+ return secs;
+}
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const miss=check(true);
+ if(miss.length){const first=form.querySelector(`[data-f="${miss[0]}"]`);first.scrollIntoView({behavior:'smooth',block:'center'});const c=first.querySelector('input,textarea');if(c)setTimeout(()=>c.focus({preventScroll:true}),400);return;}
+ const sum=document.getElementById('sum');
+ if(document.getElementById('botcheck').value){finish();return;}
+ if(!SCRIPT_URL||SCRIPT_URL.includes('ВСТАВЬТЕ')){sum.textContent=tx(UI.keyErr);sum.classList.add('on');return;}
+ const go=document.getElementById('go');go.disabled=true;go.textContent=tx(UI.sending);
+ const lv=ru(F.level.o.find(o=>o.v===level()).t);
+ const body={subject:`Анкета: ${val('lastname')} ${val('firstname')} · ${lv} · ${val('citizen')}`,replyto:val('email'),honey:'',sections:build()};
+ try{
+  await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  finish();
+ }catch(err){sum.textContent=tx(UI.netErr)+' ('+(err&&err.message?err.message:err)+')';sum.classList.add('on');go.disabled=false;go.textContent=tx(UI.send);}
+});
+function finish(){try{localStorage.removeItem(STORE)}catch(e){}form.reset();form.style.display='none';document.querySelector('.intro').style.display='none';document.querySelector('.prog').style.visibility='hidden';document.getElementById('pl').style.visibility='hidden';const d=document.getElementById('done');d.classList.add('on');scrollTo(0,0);}
+
+load();applyLang();
+}
+</script>
+</body>
+</html>
