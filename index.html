@@ -30,8 +30,8 @@ a{color:inherit}img{display:block;max-width:100%}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.scard,.st,.mi,.of button{transition:transform .3s,box-shadow .3s}
-.scard:hover,.st:hover,.mi:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(30,27,46,.12)}
+.scard,.st,.mc,.of button{transition:transform .3s,box-shadow .3s}
+.scard:hover,.st:hover,.mc:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(30,27,46,.12)}
 .of button:hover{transform:translateY(-6px)}
 .htext>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.htext>*:nth-child(2){animation-delay:.1s}.htext>*:nth-child(3){animation-delay:.2s}.htext>*:nth-child(4){animation-delay:.3s}.htext>*:nth-child(5){animation-delay:.4s}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
@@ -183,35 +183,29 @@ a{color:inherit}img{display:block;max-width:100%}
 <style>
 .mentors{background:var(--pur);color:#fff}
 .mentors .kick{color:var(--lime)}.mentors .head p{color:#DCD6FF}
-.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
-.lead{background:#fff;color:#1E1B2E;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.lead img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 22%}
-.lead div{padding:22px 24px 26px}
-.lead h3{font-size:24px}
-.lead p{margin:8px 0 0;color:#5A5670;font-size:15.5px}
-.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.mi{border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.mi b{font:800 20px/1.25 Montserrat,sans-serif}
-.mi span{color:#DCD6FF;font-size:15px;line-height:1.5}
-.mi.on{background:var(--lime);border-color:var(--lime);color:#1E1B2E}.mi.on span{color:#3a3650}
-@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.mlist{grid-template-columns:minmax(0,1fr)}}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.mc{background:#fff;color:#1E1B2E;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;background:#ECE8FF}
+.mc div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.mc h3{font-size:22px}
+.mc .rl{align-self:flex-start;background:var(--lime);color:#1E1B2E;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
+.mc p{margin:0;color:#5A5670;font-size:14.5px;line-height:1.5}
+.also{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.also span{font-size:15px;color:#DCD6FF;margin-right:4px}
+.also b{font-weight:700;font-size:14.5px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}.mgrid::-webkit-scrollbar{display:none}.mc{flex:0 0 78%;scroll-snap-align:start}}
 </style>
 <section class="sec mentors" id="mentors">
   <div class="wrap">
     <div class="head"><span class="kick" data-i="mek">Наши менторы</span><h2 data-i="meh">С вами работают те, кто сам поступил</h2><p data-i="mep">Каждый ментор прошёл этот путь сам, поэтому объясняет по своему опыту, а не по чужим рассказам.</p></div>
     <div class="mgrid">
-      <div class="lead">
-        <img src="fatima.jpg" alt="Фатима, сооснователь Dream Achievers, на выпускном" loading="lazy">
-        <div><h3 data-i="fn">Фатима</h3><p data-i="fp">Сооснователь Dream Achievers. Обладательница гранта Türkiye Bursları, выпускница Стамбульского университета.</p></div>
-      </div>
-      <div class="mlist">
-        <div class="mi on"><b data-i="m1b">Грантницы Türkiye Bursları</b><span data-i="m1s">Выиграли полный грант правительства Турции и учились в турецких вузах бесплатно.</span></div>
-        <div class="mi"><b data-i="m2b">Обладатели стипендии DSU</b><span data-i="m2s">Учатся в Италии со стипендией, которая покрывает учёбу и проживание.</span></div>
-        <div class="mi"><b data-i="m3b">Выпускники британских вузов</b><span data-i="m3s">Учились в Англии и знают, как устроены британские офферы и визы.</span></div>
-        <div class="mi"><b data-i="m4b">Студенты топовых вузов</b><span data-i="m4s">Учатся сейчас и подскажут, как всё выглядит изнутри.</span></div>
-      </div>
+      <article class="mc"><img src="fatima.jpg" alt="" data-ia="fn" loading="lazy" style="object-position:center 30%"><div><h3 data-i="fn">Фатима</h3><span class="rl" data-i="fr"></span><p data-i="fd"></p></div></article>
+      <article class="mc"><img src="m_akhlaaq.jpg" alt="" data-ia="an" loading="lazy" style="object-position:center 30%"><div><h3 data-i="an">Ахляк</h3><span class="rl" data-i="ar"></span><p data-i="ad"></p></div></article>
+      <article class="mc"><img src="m_mariam.jpg" alt="" data-ia="rn" loading="lazy" style="object-position:center 30%"><div><h3 data-i="rn">Мариям</h3><span class="rl" data-i="rr"></span><p data-i="rd"></p></div></article>
+      <article class="mc"><img src="m_suleimen.jpg" alt="" data-ia="sn" loading="lazy" style="object-position:center 30%"><div><h3 data-i="sn">Сулеймен</h3><span class="rl" data-i="sr"></span><p data-i="sd"></p></div></article>
     </div>
+    <div class="also"><span data-i="also">В команде также:</span><b data-i="m1b">Грантницы Türkiye Bursları</b><b data-i="m2b">Обладатели стипендии DSU</b><b data-i="m3b">Выпускники британских вузов</b></div>
   </div>
 </section>
 
@@ -360,7 +354,7 @@ bd1:'Новый оффер',bd2:'студенты получают их кажд
 svk:'Что мы делаем',svh:'Берём на себя всё поступление',svp:'Можно взять полное сопровождение или помощь только с тем этапом, где сложнее всего.',
 ofk:'Наши кейсы',ofh:'Наши студенты поступили в топовые вузы',
 mek:'Наши менторы',meh:'С вами работают те, кто сам поступил',mep:'Каждый ментор прошёл этот путь сам, поэтому объясняет по своему опыту, а не по чужим рассказам.',
-fn:'Фатима',fp:'Сооснователь Dream Achievers. Обладательница гранта Türkiye Bursları, выпускница Стамбульского университета.',
+fn:'Фатима',fr:'Сооснователь, Türkiye Bursları',fd:'Обладательница гранта Türkiye Bursları, выпускница Стамбульского университета. Ведёт учеников от выбора страны до оффера.',an:'Ахляк',ar:'Эссе и письма',ad:'Носитель английского языка, IELTS 8.0, выпускник Bangor University (Великобритания). Пишет мотивационные и рекомендательные письма и supplementary essays.',rn:'Мариям',rr:'Куратор и координатор',rd:'Студентка Coventry University Kazakhstan. Следит за дедлайнами и документами и на связи с учениками на каждом шаге.',sn:'Сулеймен',sr:'SAT и математика',sd:'Студент Nazarbayev University, Civil Engineering. Готовит к SAT и ко всему, где нужна математика.',also:'В команде также:',fn:'Фатима',fp:'Сооснователь Dream Achievers. Обладательница гранта Türkiye Bursları, выпускница Стамбульского университета.',
 m1b:'Грантницы Türkiye Bursları',m1s:'Выиграли полный грант правительства Турции и учились в турецких вузах бесплатно.',
 m2b:'Обладатели стипендии DSU',m2s:'Учатся в Италии со стипендией, которая покрывает учёбу и проживание.',
 m3b:'Выпускники британских вузов',m3s:'Учились в Англии и знают, как устроены британские офферы и визы.',
@@ -386,7 +380,7 @@ bd1:'Жаңа оффер',bd2:'студенттеріміз оларды әр м
 svk:'Не істейміз',svh:'Түсу процесін толығымен өзімізге аламыз',svp:'Толық сүйемелдеуді немесе тек ең қиын кезеңге көмекті таңдауға болады.',
 ofk:'Біздің кейстер',ofh:'Студенттеріміз үздік университеттерге түсті',
 mek:'Біздің менторлар',meh:'Сізбен өзі түскен адамдар жұмыс істейді',mep:'Әр ментор бұл жолдан өзі өткен, сондықтан басқалардың әңгімесімен емес, өз тәжірибесімен түсіндіреді.',
-fn:'Фатима',fp:'Dream Achievers негізін қалаушылардың бірі. Türkiye Bursları грантының иегері, Стамбул университетінің түлегі.',
+fn:'Фатима',fr:'Негізін қалаушы, Türkiye Bursları',fd:'Türkiye Bursları грантының иегері, Стамбул университетінің түлегі. Оқушыларды ел таңдаудан офферге дейін жетелейді.',an:'Ахляк',ar:'Эссе және хаттар',ad:'Ағылшын тілін ана тілі ретінде меңгерген, IELTS 8.0, Bangor University (Ұлыбритания) түлегі. Мотивациялық және ұсыным хаттарды, supplementary essays жазады.',rn:'Мариям',rr:'Куратор және үйлестіруші',rd:'Coventry University Kazakhstan студенті. Дедлайндар мен құжаттарды қадағалайды, әр қадамда оқушылармен байланыста.',sn:'Сүлеймен',sr:'SAT және математика',sd:'Nazarbayev University студенті, Civil Engineering. SAT-қа және математика керек нәрсенің бәріне дайындайды.',also:'Командада тағы:',fn:'Фатима',fp:'Dream Achievers негізін қалаушылардың бірі. Türkiye Bursları грантының иегері, Стамбул университетінің түлегі.',
 m1b:'Türkiye Bursları грант иегерлері',m1s:'Түркия үкіметінің толық грантын жеңіп алып, Түркия университеттерінде тегін оқыды.',
 m2b:'DSU стипендиясының иегерлері',m2s:'Италияда оқу мен тұруды жабатын стипендиямен оқиды.',
 m3b:'Британ университеттерінің түлектері',m3s:'Англияда оқыған, британ офферлері мен визаларының қалай жұмыс істейтінін біледі.',
@@ -412,7 +406,7 @@ bd1:'New offer',bd2:'our students get them every season',
 svk:'What we do',svh:'We handle the whole admission process',svp:'Choose full support or help with just the stage that feels hardest.',
 ofk:'Our cases',ofh:'Our students got into top universities',
 mek:'Our mentors',meh:'You work with people who did it themselves',mep:'Every mentor has been through this, so they explain from their own experience, not from someone else\'s stories.',
-fn:'Fatima',fp:'Co-founder of Dream Achievers. Türkiye Bursları scholar and Istanbul University graduate.',
+fn:'Fatima',fr:'Co-founder, Türkiye Bursları',fd:'Türkiye Bursları scholar and Istanbul University graduate. Guides students from choosing a country to getting the offer.',an:'Akhlaaq',ar:'Essays and letters',ad:'Native English speaker, IELTS 8.0, Bangor University (UK) graduate. Writes motivation and recommendation letters and supplementary essays.',rn:'Mariam',rr:'Curator and coordinator',rd:'Student at Coventry University Kazakhstan. Keeps track of deadlines and documents and stays in touch with students at every step.',sn:'Suleimen',sr:'SAT and maths',sd:'Nazarbayev University student, Civil Engineering. Teaches SAT and everything that involves maths.',also:'Also on our team:',fn:'Fatima',fp:'Co-founder of Dream Achievers. Türkiye Bursları scholar and Istanbul University graduate.',
 m1b:'Türkiye Bursları scholars',m1s:'Won the Turkish government\'s full scholarship and studied in Turkey for free.',
 m2b:'DSU scholarship holders',m2s:'Study in Italy with a scholarship that covers tuition and housing.',
 m3b:'UK university graduates',m3s:'Studied in England and know how UK offers and visas work.',
@@ -441,6 +435,7 @@ const d=T[l]||T.ru;
 document.documentElement.lang=l==='kk'?'kk':l;
 document.title=d.title;
 document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i];if(v!==undefined)e.innerHTML=v;});
+document.querySelectorAll('[data-ia]').forEach(e=>{e.alt=d[e.dataset.ia]||'';});
 document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
 const add=first?'':' in';
 $('svc').innerHTML=d.svc.map(([t,x],i)=>`<div class="scard${first?'':' rv in'}"><span class="ic">${sv(svcIc[i])}</span><h3>${t}</h3><p>${x}</p></div>`).join('');
@@ -462,7 +457,7 @@ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='Ar
 const unis=['Coventry University','University of Sunderland','Keele University','Manchester Metropolitan University','Southampton Solent University','Istanbul University','Istanbul University-Cerrahpaşa','Istanbul Technical University','King Salman Global Academy'];
 $('mq').innerHTML=[...unis,...unis].map(u=>`<span>${u}</span>`).join('');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const els=document.querySelectorAll('.head,.scard,.of,.lead,.mi,.st,.gbox,.clist,.cc,.qa details,.contact .wrap>*');
+const els=document.querySelectorAll('.head,.scard,.of,.mc,.also,.st,.gbox,.clist,.cc,.qa details,.contact .wrap>*');
 els.forEach(e=>e.classList.add('rv'));
 const sib=e=>{const p=e.parentElement;return p?[...p.children].indexOf(e):0};
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const e=x.target;e.style.transitionDelay=Math.min(sib(e),6)*70+'ms';e.classList.add('in');io.unobserve(e);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
