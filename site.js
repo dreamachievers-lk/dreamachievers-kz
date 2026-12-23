@@ -2,19 +2,8 @@
 {
 const root=document.documentElement,$$=(s,e=document)=>[...e.querySelectorAll(s)];
 
-/* язык: русский текст лежит в самой странице, казахский и английский в window.TR */
-const TR=window.TR||{};
-const nodes=$$('[data-i]').map(e=>[e,e.dataset.i,e.innerHTML]),ruTitle=document.title;
-const setLang=l=>{
-  root.lang=l;
-  nodes.forEach(([e,k,ru])=>{e.innerHTML=l==='ru'?ru:(TR[l]&&TR[l][k])||ru;});
-  document.title=l==='ru'?ruTitle:(TR[l]&&TR[l].title)||ruTitle;
-  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-};
-let lang='ru';
-try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('da-lang');lang=['ru','kk','en'].includes(q)?q:['kk','en'].includes(s)?s:'ru';if(q===lang)localStorage.setItem('da-lang',lang);}catch(e){}
-setLang(lang);root.classList.remove('lz');
-$$('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);try{localStorage.setItem('da-lang',b.dataset.l)}catch(e){}}));
+/* язык: у каждого языка своя страница, здесь только запоминаем выбор */
+$$('.lang a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('da-lang',a.dataset.l)}catch(e){}if(location.hash)a.href=a.href.split('#')[0]+location.hash;}));
 
 /* то, что привязано к дате, само прячется или появляется */
 const now=new Date();
