@@ -428,3 +428,12 @@ dialog button{position:sticky;top:0;display:block;margin:0 auto 12px;border:0;bo
 .bento .b4 .art{width:150px}.bento .b1 div{max-width:350px}
 @media(max-width:820px){.bento .b4 .art{width:112px;margin:0}.bento .b1 div{max-width:none}}
 .about{display:grid;gap:16px}.about p{font-size:17.5px;color:var(--soft)}.about .jump{margin-top:6px}.about .jump a{background:var(--lav)}.about .jump a:hover{background:var(--pur)}
+
+/* куратор без фото */
+.team{grid-template-columns:repeat(3,minmax(0,1fr))}
+.team .nop{grid-column:1/-1;background:var(--lav)}
+.team .nop .nm{background:none;margin:0;padding:22px 28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.teach.nop{grid-template-columns:minmax(0,1fr)}
+.team .nop .nm span{font-size:16px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.team a:nth-child(3){grid-column:1/-1}.team .nop .nm{padding:18px 20px}.team .nop .nm span{font-size:14.5px}}
+.profs .teach.nop .xt{left:auto;right:26px}.teach.nop .tx{padding:36px 0}
